@@ -1,0 +1,43 @@
+name: Source checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  website:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 tests/check-source.py
+      - name: Check PHP syntax
+        run: find website demo -name '*.php' -print0 | xargs -0 -n1 php -l
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test exact-origin policy without network
+        run: |
+          mkdir -p /tmp/tona-tests
+          javac -d /tmp/tona-tests android/src/org/tonalodge/app/UrlPolicy.java tests/UrlPolicyTest.java
+          java -cp /tmp/tona-tests org.tonalodge.app.UrlPolicyTest
+      - name: Install Android compile tools
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Build unsigned Android source
+        env:
+          ANDROID_PLATFORM: android-36
+          ANDROID_BUILD_TOOLS: 36.0.0
+        run: bash android/build.sh

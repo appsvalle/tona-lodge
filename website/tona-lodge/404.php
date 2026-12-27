@@ -1,0 +1,1 @@
+<?php get_header(); ?><section class="editorial"><div class="wrap narrow"><h1>Let’s get you back on the trail.</h1><p>We couldn’t find that page.</p><a class="btn btn-solid" href="<?php echo esc_url(home_url('/')); ?>">Return to Tona Lodge</a></div></section><?php get_footer(); ?>

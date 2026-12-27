@@ -1,0 +1,21 @@
+# Local builds and private material
+**/build/
+**/dist/
+**/node_modules/
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+*.sql
+*.sql.gz
+*.sqlite*
+*.db
+*.pem
+*.key
+.env*
+wp-config.php
+**/uploads/
+**/backups/
+**/private*/
+.DS_Store

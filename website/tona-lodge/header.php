@@ -1,0 +1,6 @@
+<?php if(!defined('ABSPATH'))exit; ?><!doctype html>
+<html <?php language_attributes(); ?>><head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A personal welcome to Mbaga and the Southern Pare Mountains. Explore Tona Lodge stays, cultural visits and guided walking experiences."><?php wp_head(); ?></head>
+<body <?php body_class(); ?>><?php wp_body_open(); ?><a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span>Mbaga, Southern Pare Mountains, Tanzania</span><a href="tel:<?php echo esc_attr(tona_phone()); ?>"><?php echo esc_html(tona_option('phone','+12025550147')); ?></a></div></div>
+<header class="site"><div class="wrap nav"><a class="brand" href="<?php echo esc_url(home_url('/')); ?>"><?php echo tona_logo_mark(); ?><span class="brandtxt"><b>TONA LODGE</b><span>A community experience</span></span></a><nav aria-label="Main navigation"><?php tona_default_menu(); ?></nav><div class="nav-cta"><a class="btn btn-solid" href="<?php echo esc_url(tona_url('enquire')); ?>">Enquire about a stay</a><button class="burger" id="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header>
+<main id="main">
